@@ -3,12 +3,47 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale-2.0">
-        <title>My Pie Calculator</title>
-        <!--Defer allows the HTML to be parsed before the javascript is executed-->>
-        <script src="script.js" defer></script>
+        <title>0-10 Counter/Odd Even</title>
     </head>
 <body>
-    <h1>My Pie Calculator</h1>
-    <div id="output"></div>
+    <h1>Odd Even Calculator</h1>
+    <script>
+        //Set up my array from 1-10 dictating Odd and even for each number
+        for (let customer = 0; customer <= 10; customer++){
+            if(customer % 2 == 0) {
+                document.write(customer + " is even<br>");
+            }
+            else{
+                document.write(customer + "is odd<br>");
+            }
+        }
+    </script>
+    <h1>"My Do while"</h1>
+    <script>
+        // My Do While where myNum is our stopping point
+        let myNum = Number(prompt("Enter a number between 5 and 20:"));
+        let loopCounter = 1;
+
+        do{
+            document.write("The loop counter is:" + loopCounter + ".<br>");
+
+            loopCounter = loopCounter +1;
+        }
+        while (loopCounter <= myNum);
+    </script>
+    <h1>Arrays working with forEach</h1>
+    <script>
+        //My array that holds the subjects.
+        let subject = ["Accounting", "Algebra", "Programming", "Art", "Data Analytics"];
+        subject.forEach(function(item){
+            document.write(item + "<br>");
+    
+        }); //<--- This stupid bracket was a headache it goes AFTER the closing brackets which confused me royally.
+        //After some googling, I finally figured out we close them in the opposite order we open them in. I learned about LIFO in this rabbit hole.
+    </script>
+    <h1>Now that we have our seperate list, time to join them!</h1>
+    <script>
+        document.write(subject.join(", ")); //Remembered the trailing white space so they aren't all smooshed together.
+    </script>
 </body>
 </html>
