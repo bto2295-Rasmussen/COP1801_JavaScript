@@ -1,49 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale-2.0">
-        <title>0-10 Counter/Odd Even</title>
+    <title>Tip Calculator</title>
     </head>
 <body>
-    <h1>Odd Even Calculator</h1>
-    <script>
-        //Set up my array from 1-10 dictating Odd and even for each number
-        for (let customer = 0; customer <= 10; customer++){
-            if(customer % 2 == 0) {
-                document.write(customer + " is even<br>");
-            }
-            else{
-                document.write(customer + "is odd<br>");
-            }
-        }
-    </script>
-    <h1>"My Do while"</h1>
-    <script>
-        // My Do While where myNum is our stopping point
-        let myNum = Number(prompt("Enter a number between 5 and 20:"));
-        let loopCounter = 1;
+    <h1>Service Tip Calculator</h1>
+<script>
+//===================================================== 
+// Name         : Module 04 Assignment
+// Author       : Brandon Ortiz 
+// Description  : Tip Calculator
+//======================================================
 
-        do{
-            document.write("The loop counter is:" + loopCounter + ".<br>");
+let serviceAmount = Number(prompt("Enter the service value between $5 and $500")); //Prompt requesting the range between 5 and 500
+//Ok so I came back here because I realised my inputs will be case sentitive. Currently I have Great and I looked up how to allow everything typed to be converted to lowercase.
+let serviceQuality = prompt("Enter service quality great, ok, poor").toLowerCase(); 
 
-            loopCounter = loopCounter +1;
-        }
-        while (loopCounter <= myNum);
-    </script>
-    <h1>Arrays working with forEach</h1>
-    <script>
-        //My array that holds the subjects.
-        let subject = ["Accounting", "Algebra", "Programming", "Art", "Data Analytics"];
-        subject.forEach(function(item){
-            document.write(item + "<br>");
-    
-        }); //<--- This stupid bracket was a headache it goes AFTER the closing brackets which confused me royally.
-        //After some googling, I finally figured out we close them in the opposite order we open them in. I learned about LIFO in this rabbit hole.
-    </script>
-    <h1>Now that we have our seperate list, time to join them!</h1>
-    <script>
-        document.write(subject.join(", ")); //Remembered the trailing white space so they aren't all smooshed together.
-    </script>
+let serviceAmountIsValid = checkserviceAmount(serviceAmount);
+
+let serviceQualityIsValid = checkserviceQuality(serviceQuality);
+
+//Validation For service
+if (serviceAmountIsValid === false){
+    document.write("Enter a valid service amount")
+}
+//Validation for shipping
+else if (serviceQualityIsValid === false){
+    document.write("Invalid service quality")
+}
+//Now what happens if both values are true, we continue onward!
+else{
+    let recommendedTip = calculaterecommendedTip(serviceAmount, serviceQuality); //This is where the gears really started turning. This was the bread and butter and it took me
+                                                                         //so long to figure out WHY we put it in the else statement of the validation.
+    document.write("Service Amount: $" + serviceAmount.toFixed(2) + "<br>");
+    document.write("Service Quality: " + serviceQuality + "<br>");
+    document.write("Recommended Tipping Amount: $" + recommendedTip.toFixed(2)); 
+}                                                                        
+//Starting our functions
+function checkserviceAmount(value) {
+    // If the value 5 is greater than or equal to, And And the value is less than or equal to 500. Our Range!
+    if (value >= 5 && value <= 500){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+// Now we serviceQuality
+function checkserviceQuality(quality){
+    if (quality === "great" || quality === "ok" || quality === "poor"){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+function calculaterecommendedTip(value, quality){
+    let fee = 0; //start at 0
+
+    if (quality === "great"){
+        fee = value * 0.20;
+    }
+    else if (quality === "ok"){
+        fee = value * 0.15; //So I started with the question with why you converted it and multiplied it rather than using a % sign, and I was not ready for the rabbit hole that I uncovered. Sticking with multiplication
+    }
+    else{
+        fee = value * 0.10;
+    }
+    return fee;
+}
+
+</script>
 </body>
 </html>
